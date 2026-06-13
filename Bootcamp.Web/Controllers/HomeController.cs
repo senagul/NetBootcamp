@@ -1,4 +1,5 @@
 using Bootcamp.Web.Models;
+using Bootcamp.Web.Signin;
 using Bootcamp.Web.WeatherServices;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -32,6 +33,17 @@ namespace Bootcamp.Web.Controllers
 
 
             ViewBag.temp = await weatherService.GetWeatherForecastWithCityBetter("Ýstanbul");
+            return View();
+        }
+
+
+        public async Task<IActionResult> Signin()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> Signin(SigninViewModel signinViewModel)
+        {
             return View();
         }
 

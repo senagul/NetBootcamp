@@ -38,6 +38,17 @@ namespace Bootcamp.Service.Products.AsyncMethods
             return ResponseModelDto<NoContent>.Success(HttpStatusCode.NoContent);
         }
 
+        public async Task<ResponseModelDto<string>> Soru()
+        {
+            var result = new[]
+            {
+                "apple","banana","cherry"
+            }?.Aggregate((x,y)=> x.Length > y.Length ? x : y);
+
+
+            return ResponseModelDto<string>.Success(result);
+        }
+
         public async Task<ResponseModelDto<ImmutableList<ProductDto>>> GetAllByPageWithCalculatedTax(PriceCalculator priceCalculator, int page, int pageSize)
         {
             var productsList = await productRepository.GetAllByPage(page, pageSize);

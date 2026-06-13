@@ -1,10 +1,11 @@
 ﻿using Bootcamp.Web.Models;
+using Bootcamp.Web.Signin;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;
 
 namespace Bootcamp.Web.TokenServices
 {
-    public class TokenService(HttpClient client,IOptions<TokenOption> tokenOptions, IMemoryCache memoryCache)
+    public class TokenService(HttpClient client,IOptions<TokenOption> tokenOptions, IMemoryCache memoryCache,IHttpContextAccessor contextAccessor)
     {
         private const string TokenKey = "client_credential:access_token";
 
@@ -32,6 +33,28 @@ namespace Bootcamp.Web.TokenServices
 
                 return (true, responseAsBody.Data.AccessToken!, null);
             
+        }
+
+        public async Task<ServiceResponseModel<NoContent>> Signin(SigninViewModel signinViewModel)
+        {
+            var requestModel = new SigninRequestDto(signinViewModel.Email, signinViewModel.Password);
+
+            var response = await client.PostAsJsonAsync("/api/Users/Signin", requestModel);
+
+
+            var responseBody = await response.Content.ReadFromJsonAsync<ResponseModelDto<SigninResponseDto>>();
+
+            if(!response.IsSuccessStatusCode) 
+            {
+                return ServiceResponseModel<NoContent>.Fail(responseBody!.FailMessages!);
+            }
+
+            var accessToken = responseBody!.Data!.AccessToken;
+
+
+
+            return ServiceResponseModel<NoContent>.Success();
+
         }
 
         public void  ClearTokenCache()

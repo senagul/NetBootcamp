@@ -31,6 +31,12 @@ namespace NetBootcamp.API.Products
             return Ok(await _productService.GetAllWithCalculatedTax(priceCalculator));
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Soru()
+        {
+            return Ok(await _productService.Soru());
+        }
+
         [ServiceFilter(typeof(NotFoundFilter))]
         [MyResourceFilter]
         [MyActionFilter]
